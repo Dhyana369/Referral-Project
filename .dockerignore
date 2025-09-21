@@ -1,0 +1,34 @@
+# Ignore original CSV files (use cleaned versions)
+*.csv
+!cleaned_*.csv
+!profiling_summary.csv
+!data_dictionary.csv
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Ignore virtual environments
+venv/
+env/
+ENV/
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore git
+.git/
+.gitignore
+
+# Ignore documentation that's not needed in container
+README.md

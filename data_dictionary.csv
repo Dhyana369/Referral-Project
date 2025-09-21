@@ -1,0 +1,47 @@
+Column Name,Data Type,Description,Source Table,Business Logic
+referral_at,datetime,Timestamp when the referral was created (converted to Asia/Jakarta timezone),user_referrals,Core referral timestamp
+referral_id,string,Unique identifier for the referral,user_referrals,Primary key for referrals
+referee_id,string,Unique identifier for the person being referred,user_referrals,Required field for valid referrals
+referee_name,string,Name of the person being referred (hashed),user_referrals,Personal information
+referee_phone,string,Phone number of the person being referred (hashed),user_referrals,Contact information
+referral_reward_id,string,ID linking to the reward configuration,user_referrals,Links to reward details
+referral_source,string,Source of the referral (Lead/User Sign Up/Draft Transaction),user_referrals,Determines referral category
+transaction_id,string,ID of associated transaction for Draft Transaction referrals,user_referrals,Required for Draft Transaction referrals
+updated_at,datetime,Last update timestamp for the referral (converted to Asia/Jakarta timezone),user_referrals,Audit trail
+user_referral_status_id,string,Status of the referral (1=Menunggu/2=Berhasil/3=Tidak Berhasil),user_referrals,Determines if reward should be granted
+id,integer,Log entry ID from user_referral_logs,user_referral_logs,Audit trail
+user_referral_id,string,Reference to the referral (matches referral_id),user_referral_logs,Join key
+source_transaction_id,string,Source transaction that triggered the log entry,user_referral_logs,Transaction tracking
+created_at,datetime,When the log entry was created (converted to Asia/Jakarta timezone),user_referral_logs,Audit trail
+is_reward_granted,boolean,Whether a reward was granted for this referral,user_referral_logs,Key business logic field
+id_reward,string,Reward configuration ID,referral_rewards,Join key
+reward_value,float,Value of the reward,referral_rewards,Reward amount
+created_at_reward,datetime,When the reward configuration was created,referral_rewards,Audit trail
+reward_type,integer,Type of reward (1=standard),referral_rewards,Reward classification
+transaction_status,string,Status of the associated transaction,paid_transactions,Transaction validation
+transaction_at,datetime,When the transaction occurred (converted to Asia/Jakarta timezone),paid_transactions,Transaction timing
+transaction_location,string,Location where transaction took place,paid_transactions,Geographic data
+timezone_transaction,string,Timezone for the transaction location,paid_transactions,Timezone reference
+transaction_type,string,Type of transaction,paid_transactions,Transaction classification
+referrer_user_id,string,User ID of the referrer (matches referrer_id),user_logs,Join key
+referrer_name,string,Name of the referrer (hashed),user_logs,Personal information
+referrer_phone_number,string,Phone number of the referrer (hashed),user_logs,Contact information
+referrer_homeclub,string,Home club of the referrer,user_logs,Location information
+referrer_timezone_homeclub,string,Timezone of the referrer's home club,user_logs,Timezone reference
+referrer_membership_expired_date,datetime,When the referrer's membership expires (converted to Asia/Jakarta timezone),user_logs,Membership status
+referrer_is_deleted,boolean,Whether the referrer account is deleted,user_logs,Account status
+referrer_id,string,Unique identifier for the referrer,user_referrals,Required field for valid referrals
+id_status,string,Status configuration ID,user_referral_statuses,Join key
+description,string,Description of the referral status,user_referral_statuses,Status meaning
+created_at_status,datetime,When the status configuration was created,user_referral_statuses,Audit trail
+lead_id,string,Lead ID from lead_log,lead_log,Join key
+lead_lead_id,string,Lead identifier (matches referee_id for Lead referrals),lead_log,Join key
+lead_source_category,string,Category of the lead source (Online/Offline),lead_log,Lead classification
+lead_created_at,datetime,When the lead was created (converted to Asia/Jakarta timezone),lead_log,Lead timing
+lead_preferred_location,string,Preferred location for the lead,lead_log,Location preference
+lead_timezone_location,string,Timezone for the lead location,lead_log,Timezone reference
+lead_current_status,string,Current status of the lead,lead_log,Lead status
+referral_source_category,string,Derived category based on referral_source and lead data,Calculated,Used for business analysis
+num_reward_days,integer,Number of days between referral and reward grant,Calculated,Performance metric
+is_business_logic_valid,boolean,Whether the referral passes all business logic rules,Calculated,Fraud detection result
+business_logic_violations,list,List of specific business logic violations found,Calculated,Detailed fraud analysis
